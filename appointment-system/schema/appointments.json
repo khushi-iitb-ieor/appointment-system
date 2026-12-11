@@ -1,0 +1,18 @@
+{
+  "columns": [
+    { "field": "pk", "primary": true, "isConsider": false },
+    { "field": "appointmentNumber", "isConsider": false },
+    { "field": "name", "isConsider": true, "type": "text" },
+    { "field": "mobile", "isConsider": true, "type": "text", "pattern": "^[0-9]{10}$" },
+    {
+      "field": "status",
+      "isConsider": true,
+      "type": "text",
+      "enum": ["Waiting", "Called", "Completed"],
+      "defaultValue": "Waiting"
+    },
+    { "field": "createdAt", "isConsider": false },
+    { "field": "calledAt", "isConsider": false },
+    { "field": "callCount", "isConsider": false }
+  ]
+}

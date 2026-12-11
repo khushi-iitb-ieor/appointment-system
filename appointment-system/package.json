@@ -1,0 +1,19 @@
+{
+  "name": "appointment-registration-notification-system",
+  "version": "1.0.0",
+  "description": "Appointment Registration & Notification System built with KeshavSoft libraries (kschema + json-to-tag).",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node scripts/smoke-test.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "@keshavsoft/json-to-tag": "^1.13.1",
+    "@keshavsoft/kschema": "^1.18.1"
+  }
+}

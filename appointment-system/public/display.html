@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Display Screen — Appointment System</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%277%27 fill=%27%231d4ed8%27/%3E%3Cpath d=%27M14 8h4v6h6v4h-6v6h-4v-6H8v-4h6z%27 fill=%27white%27/%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="/css/styles.css" />
+    <script type="importmap">
+      {
+        "imports": {
+          "@keshavsoft/json-to-tag": "/vendor/@keshavsoft/json-to-tag/src/index.js",
+          "json-traversal": "/vendor/json-traversal/src/index.js",
+          "json-to-tag-validate": "/vendor/json-to-tag-validate/src/index.js"
+        }
+      }
+    </script>
+  </head>
+  <body class="display-body">
+    <header class="display-top">
+      <div class="brand">
+        <span class="brand-mark">+</span>
+        <div>
+          <h1>Now Calling</h1>
+          <p>Please proceed when your number is shown</p>
+        </div>
+      </div>
+      <div class="display-controls">
+        <label class="voice-toggle"><input type="checkbox" id="voice" checked /> Voice announcement</label>
+        <button id="sound-btn" class="btn btn-primary" type="button">🔊 Enable sound</button>
+        <span id="link-state" class="link-state link-off" title="Live connection">● Connecting…</span>
+      </div>
+    </header>
+
+    <main class="display-main">
+      <section id="current" class="current-card" aria-live="polite" aria-atomic="true"></section>
+      <aside class="queue-card" aria-labelledby="next-title">
+        <h2 id="next-title">Waiting next</h2>
+        <ul id="next-list" class="next-list"></ul>
+      </aside>
+    </main>
+
+    <script type="module" src="/js/display.js"></script>
+  </body>
+</html>

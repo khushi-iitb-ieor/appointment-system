@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Registration / Doctor — Appointment System</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%277%27 fill=%27%231d4ed8%27/%3E%3Cpath d=%27M14 8h4v6h6v4h-6v6h-4v-6H8v-4h6z%27 fill=%27white%27/%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="/css/styles.css" />
+    <script type="importmap">
+      {
+        "imports": {
+          "@keshavsoft/json-to-tag": "/vendor/@keshavsoft/json-to-tag/src/index.js",
+          "json-traversal": "/vendor/json-traversal/src/index.js",
+          "json-to-tag-validate": "/vendor/json-to-tag-validate/src/index.js"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark">+</span>
+        <div>
+          <h1>Appointment System</h1>
+          <p>Registration / Doctor Interface</p>
+        </div>
+      </div>
+      <nav>
+        <a class="nav-link active" href="/">Registration / Doctor</a>
+        <a class="nav-link" href="/display" target="_blank" rel="noopener">Open Display Screen ↗</a>
+      </nav>
+    </header>
+
+    <main class="layout">
+      <section class="card" aria-labelledby="form-title">
+        <h2 id="form-title">Register patient</h2>
+        <form id="appointment-form" novalidate autocomplete="off">
+          <label for="name">Patient name</label>
+          <input id="name" name="name" type="text" maxlength="60" placeholder="e.g. Anita Sharma" required />
+
+          <label for="mobile">Mobile number</label>
+          <input id="mobile" name="mobile" type="tel" inputmode="numeric" maxlength="14" placeholder="10-digit mobile" required />
+
+          <div class="form-actions">
+            <button type="submit" id="submit-btn" class="btn btn-primary">Register &amp; generate number</button>
+            <button type="button" id="cancel-edit" class="btn btn-ghost" hidden>Cancel edit</button>
+          </div>
+        </form>
+        <div id="last-registered" class="last-registered" hidden></div>
+      </section>
+
+      <section class="card" aria-labelledby="queue-title">
+        <div class="card-head">
+          <h2 id="queue-title">Registered appointments</h2>
+          <div id="stats" class="stats" aria-live="polite"></div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>No.</th>
+                <th>Patient</th>
+                <th>Mobile</th>
+                <th>Registered</th>
+                <th>Status</th>
+                <th class="actions-col">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="appointments-body"></tbody>
+          </table>
+        </div>
+        <p id="empty-state" class="empty" hidden>No appointments yet. Register the first patient.</p>
+      </section>
+    </main>
+
+    <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+    <script type="module" src="/js/doctor.js"></script>
+  </body>
+</html>
